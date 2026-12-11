@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quality Stationeries | School & Office Supplies</title>
+  <title>Quality Stationaries | School & Office Supplies</title>
   <style>
     :root {
       --navy: #0b1936;
@@ -29,7 +29,6 @@
       line-height: 1.5;
     }
 
-    /* Top Announcement & Navbar */
     .top-bar {
       background: var(--navy);
       color: #fff;
@@ -75,6 +74,7 @@
     .nav-links a {
       text-decoration: none;
       color: var(--text);
+      cursor: pointer;
     }
 
     .nav-actions {
@@ -90,6 +90,8 @@
       font-size: 13px;
       padding: 7px 12px;
       border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid #bfdbfe;
     }
 
     .btn {
@@ -120,13 +122,6 @@
       color: #fff;
     }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    /* Hero Section */
     .hero {
       background: linear-gradient(135deg, #09142b 0%, #122854 100%);
       color: #fff;
@@ -196,7 +191,6 @@
       background: #1e293b;
     }
 
-    /* Sections */
     .container {
       max-width: 1160px;
       margin: 0 auto;
@@ -216,7 +210,6 @@
       margin-bottom: 28px;
     }
 
-    /* Stats & Features */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -249,7 +242,6 @@
       margin-top: 4px;
     }
 
-    /* Filter Tabs & Products */
     .tabs {
       display: flex;
       justify-content: center;
@@ -308,6 +300,57 @@
       font-size: 15px;
     }
 
+    /* Cart Page Section Styling */
+    #cart-section {
+      display: none;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .cart-table th, .cart-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .cart-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .cart-summary {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 400px;
+      margin-left: auto;
+    }
+
+    .cart-summary h3 {
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
     /* FAQ */
     .faq-item {
       background: #fff;
@@ -341,7 +384,6 @@
       display: block;
     }
 
-    /* Footer */
     footer {
       background: var(--navy);
       color: #cbd5e1;
@@ -375,149 +417,180 @@
 
   <header>
     <nav class="nav">
-      <a href="#" class="logo">QUALITY STATIONARIES</a>
+      <a href="#" class="logo" onclick="showSection('home')">QUALITY STATIONARIES</a>
       <ul class="nav-links">
-        <li><a href="#products">Stationery</a></li>
+        <li><a onclick="showSection('home')">Shop</a></li>
         <li><a href="#process">How to Order</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <div class="nav-actions">
-        <span class="cart-pill">Cart: <span id="cart-count">0</span></span>
-        <a href="#products" class="btn btn-primary">Browse Items</a>
+        <span class="cart-pill" onclick="showSection('cart')">🛒 Cart: <span id="cart-count">0</span></span>
+        <a onclick="showSection('home')" class="btn btn-primary">Browse Items</a>
       </div>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <span class="badge">Complete School & Office Supplies</span>
-        <h1>Quality Stationery & Study Essentials</h1>
-        <p>From everyday notebooks and pens to office files and art supplies—everything you need at affordable prices. Available for easy store pickup.</p>
-        <div class="hero-btns">
-          <a href="#products" class="btn btn-primary">View Catalog →</a>
-          <a href="https://wa.me/94700000000" target="_blank" class="btn btn-wa">Order via WhatsApp</a>
+  <!-- HOME / SHOP SECTION -->
+  <div id="home-section">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge">Complete School & Office Supplies</span>
+          <h1>Quality Stationery & Study Essentials</h1>
+          <p>From everyday notebooks and pens to office files and art supplies—everything you need at affordable prices. Available for easy store pickup.</p>
+          <div class="hero-btns">
+            <a href="#products" class="btn btn-primary">View Catalog →</a>
+            <a href="https://wa.me/94700000000" target="_blank" class="btn btn-wa">Order via WhatsApp</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Affordable Prices</span>
+            <span>✓ In-Store Pickup Ready</span>
+            <span>✓ Bulk & School Packs</span>
+          </div>
         </div>
-        <div class="trust-row">
-          <span>✓ Affordable Prices</span>
-          <span>✓ In-Store Pickup Ready</span>
-          <span>✓ Bulk & School Packs</span>
-        </div>
-      </div>
-      <div class="hero-card">
-        <img src="https://via.placeholder.com/500x260?text=School+%26+Office+Stationery" alt="Stationery Collection" />
-        <p style="color:#fff; font-weight:600; margin:0;">Fresh Stock Available Now</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="grid-4">
-      <div class="card">
-        <div class="stat-num">1,500+</div>
-        <div class="stat-label">Happy Students & Parents</div>
-      </div>
-      <div class="card">
-        <div class="stat-num">200+</div>
-        <div class="stat-label">Stationery Varieties</div>
-      </div>
-      <div class="card">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">Trusted Brands</div>
-      </div>
-      <div class="card">
-        <div class="stat-num">Same Day</div>
-        <div class="stat-label">Order Packing for Pickup</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="process" class="container" style="padding-top: 12px;">
-    <h2 class="section-title">How to Place Your Order</h2>
-    <p class="section-sub">Reserve your stationery list easily and collect without waiting.</p>
-    <div class="grid-3">
-      <div class="card">
-        <strong>1. Select Your Items</strong>
-        <p style="color:var(--muted); font-size:14px; margin-top:6px;">Browse our school and office stationery items or prepare your booklist.</p>
-      </div>
-      <div class="card">
-        <strong>2. Send via WhatsApp</strong>
-        <p style="color:var(--muted); font-size:14px; margin-top:6px;">Message us your required items or booklist photo directly on WhatsApp.</p>
-      </div>
-      <div class="card">
-        <strong>3. Collect at Store</strong>
-        <p style="color:var(--muted); font-size:14px; margin-top:6px;">We will pack your order in advance for quick in-store pickup (No islandwide courier).</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="products" class="container">
-    <h2 class="section-title">Stationery Collection</h2>
-    <p class="section-sub">Filter by category to find school, office, or art supplies.</p>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-cat="all">All Items</button>
-      <button class="tab-btn" data-cat="books">Books & Paper</button>
-      <button class="tab-btn" data-cat="pens">Pens & Writing</button>
-      <button class="tab-btn" data-cat="office">Office & Files</button>
-    </div>
-
-    <div class="grid-4" id="product-grid">
-      <div class="card product-card" data-cat="books">
-        <img class="prod-img" src="https://via.placeholder.com/300x180?text=CR+Exercise+Books" alt="CR Exercise Books" />
-        <div class="prod-cat">Books & Paper</div>
-        <div class="prod-title">Single Rule CR Book (120 Pages)</div>
-        <div class="prod-bottom">
-          <span class="price">Rs. 240</span>
-          <button class="btn btn-primary add-btn" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+        <div class="hero-card">
+          <img src="https://via.placeholder.com/500x260?text=School+%26+Office+Stationery" alt="Stationery Collection" />
+          <p style="color:#fff; font-weight:600; margin:0;">Fresh Stock Available Now</p>
         </div>
       </div>
+    </section>
 
-      <div class="card product-card" data-cat="pens">
-        <img class="prod-img" src="https://via.placeholder.com/300x180?text=Gel+Pen+Pack" alt="Gel Pen Pack" />
-        <div class="prod-cat">Pens & Writing</div>
-        <div class="prod-title">Smooth Gel Pen Set (Blue/Black)</div>
-        <div class="prod-bottom">
-          <span class="price">Rs. 350</span>
-          <button class="btn btn-primary add-btn" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+    <section class="container">
+      <div class="grid-4">
+        <div class="card">
+          <div class="stat-num">1,500+</div>
+          <div class="stat-label">Happy Students & Parents</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Stationery Varieties</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Trusted Brands</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">Same Day</div>
+          <div class="stat-label">Order Packing for Pickup</div>
         </div>
       </div>
+    </section>
 
-      <div class="card product-card" data-cat="office">
-        <img class="prod-img" src="https://via.placeholder.com/300x180?text=Box+Files" alt="Office Box File" />
-        <div class="prod-cat">Office & Files</div>
-        <div class="prod-title">Heavy Duty Lever Arch Box File</div>
-        <div class="prod-bottom">
-          <span class="price">Rs. 680</span>
-          <button class="btn btn-primary add-btn" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+    <section id="process" class="container" style="padding-top: 12px;">
+      <h2 class="section-title">How to Place Your Order</h2>
+      <p class="section-sub">Reserve your stationery list easily and collect without waiting.</p>
+      <div class="grid-3">
+        <div class="card">
+          <strong>1. Select Your Items</strong>
+          <p style="color:var(--muted); font-size:14px; margin-top:6px;">Browse our school and office stationery items or prepare your booklist.</p>
+        </div>
+        <div class="card">
+          <strong>2. Send via WhatsApp</strong>
+          <p style="color:var(--muted); font-size:14px; margin-top:6px;">Message us your required items or booklist photo directly on WhatsApp.</p>
+        </div>
+        <div class="card">
+          <strong>3. Collect at Store</strong>
+          <p style="color:var(--muted); font-size:14px; margin-top:6px;">We will pack your order in advance for quick in-store pickup.</p>
         </div>
       </div>
+    </section>
 
-      <div class="card product-card" data-cat="books">
-        <img class="prod-img" src="https://via.placeholder.com/300x180?text=A4+Paper+Ream" alt="A4 Paper Ream" />
-        <div class="prod-cat">Books & Paper</div>
-        <div class="prod-title">A4 Printing Paper Ream (80gsm)</div>
-        <div class="prod-bottom">
-          <span class="price">Rs. 1,850</span>
-          <button class="btn btn-primary add-btn" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+    <section id="products" class="container">
+      <h2 class="section-title">Stationery Collection</h2>
+      <p class="section-sub">Filter by category to find school, office, or art supplies.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-cat="all">All Items</button>
+        <button class="tab-btn" data-cat="books">Books & Paper</button>
+        <button class="tab-btn" data-cat="pens">Pens & Writing</button>
+        <button class="tab-btn" data-cat="office">Office & Files</button>
+      </div>
+
+      <div class="grid-4" id="product-grid">
+        <div class="card product-card" data-cat="books">
+          <img class="prod-img" src="https://via.placeholder.com/300x180?text=CR+Exercise+Books" alt="CR Exercise Books" />
+          <div class="prod-cat">Books & Paper</div>
+          <div class="prod-title">Single Rule CR Book (120 Pages)</div>
+          <div class="prod-bottom">
+            <span class="price" data-price="240">Rs. 240</span>
+            <button class="btn btn-primary add-btn" onclick="addToCart('Single Rule CR Book (120 Pages)', 240)" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+          </div>
+        </div>
+
+        <div class="card product-card" data-cat="pens">
+          <img class="prod-img" src="https://via.placeholder.com/300x180?text=Gel+Pen+Pack" alt="Gel Pen Pack" />
+          <div class="prod-cat">Pens & Writing</div>
+          <div class="prod-title">Smooth Gel Pen Set (Blue/Black)</div>
+          <div class="prod-bottom">
+            <span class="price" data-price="350">Rs. 350</span>
+            <button class="btn btn-primary add-btn" onclick="addToCart('Smooth Gel Pen Set (Blue/Black)', 350)" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+          </div>
+        </div>
+
+        <div class="card product-card" data-cat="office">
+          <img class="prod-img" src="https://via.placeholder.com/300x180?text=Box+Files" alt="Office Box File" />
+          <div class="prod-cat">Office & Files</div>
+          <div class="prod-title">Heavy Duty Lever Arch Box File</div>
+          <div class="prod-bottom">
+            <span class="price" data-price="680">Rs. 680</span>
+            <button class="btn btn-primary add-btn" onclick="addToCart('Heavy Duty Lever Arch Box File', 680)" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+          </div>
+        </div>
+
+        <div class="card product-card" data-cat="books">
+          <img class="prod-img" src="https://via.placeholder.com/300x180?text=A4+Paper+Ream" alt="A4 Paper Ream" />
+          <div class="prod-cat">Books & Paper</div>
+          <div class="prod-title">A4 Printing Paper Ream (80gsm)</div>
+          <div class="prod-bottom">
+            <span class="price" data-price="1850">Rs. 1,850</span>
+            <button class="btn btn-primary add-btn" onclick="addToCart('A4 Printing Paper Ream (80gsm)', 1850)" style="padding:7px 12px; font-size:12px;">+ ADD</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="faq" class="container">
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <p class="section-sub">Common questions about our stationery shop and ordering.</p>
+    <section id="faq" class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Common questions about our stationery shop and ordering.</p>
 
-    <div class="faq-item">
-      <button class="faq-q">Do you offer islandwide delivery? <span>+</span></button>
-      <div class="faq-a">No, we currently do not offer islandwide courier delivery. All orders are available for direct in-store pickup (or local delivery within our immediate town area).</div>
+      <div class="faq-item">
+        <button class="faq-q">Do you offer islandwide delivery? <span>+</span></button>
+        <div class="faq-a">No, we currently do not offer islandwide courier delivery. All orders are available for direct in-store pickup.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I send a school booklist on WhatsApp? <span>+</span></button>
+        <div class="faq-a">Yes! Send a clear photo of your school booklist via WhatsApp, and we will pack everything ready for you.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CART SECTION (Hidden by default) -->
+  <div id="cart-section" class="container" style="min-height: 50vh;">
+    <h2 class="section-title">Your Shopping Cart</h2>
+    <p class="section-sub">Review your selected items before placing the order.</p>
+    
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items-list">
+        <!-- JS will inject items here -->
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cart-total-price">Rs. 0</span>
+      </div>
+      <button class="btn btn-wa" style="width: 100%; justify-content: center;" onclick="checkoutWhatsApp()">Send Order via WhatsApp</button>
+      <button class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="showSection('home')">← Continue Shopping</button>
     </div>
-    <div class="faq-item">
-      <button class="faq-q">Can I send a school booklist on WhatsApp? <span>+</span></button>
-      <div class="faq-a">Yes! Send a clear photo of your school booklist via WhatsApp, and we will pack everything ready for you to collect.</div>
-    </div>
-  </section>
+  </div>
 
   <footer>
     <div class="footer-inner">
@@ -527,18 +600,71 @@
   </footer>
 
   <script>
-    // Year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Cart counter
-    let count = 0;
-    const cartEl = document.getElementById("cart-count");
-    document.querySelectorAll(".add-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        count += 1;
-        cartEl.textContent = count;
+    let cart = [];
+
+    // Add to cart function
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      document.getElementById("cart-count").textContent = cart.length;
+      alert(name + " added to cart!");
+    }
+
+    // Switch between Home and Cart sections
+    function showSection(section) {
+      if (section === 'cart') {
+        document.getElementById('home-section').style.display = 'none';
+        document.getElementById('cart-section').style.display = 'block';
+        updateCartTable();
+      } else {
+        document.getElementById('home-section').style.display = 'block';
+        document.getElementById('cart-section').style.display = 'none';
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // Update Cart Table HTML
+    function updateCartTable() {
+      const listEl = document.getElementById('cart-items-list');
+      const totalEl = document.getElementById('cart-total-price');
+      listEl.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<tr><td colspan="2" style="text-align:center; color:var(--muted);">Your cart is empty.</td></tr>';
+        totalEl.textContent = 'Rs. 0';
+        return;
+      }
+
+      cart.forEach(item => {
+        total += item.price;
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${item.name}</td><td>Rs. ${item.price.toLocaleString()}</td>`;
+        listEl.appendChild(row);
       });
-    });
+
+      totalEl.textContent = 'Rs. ' + total.toLocaleString();
+    }
+
+    // Checkout via WhatsApp with items list
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      let message = "Hello, I would like to order these items for in-store pickup:\n\n";
+      let total = 0;
+      cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name} - Rs. ${item.price.toLocaleString()}\n`;
+        total += item.price;
+      });
+      message += `\nTotal: Rs. ${total.toLocaleString()}`;
+
+      const phone = "94700000000"; // ඔබගේ WhatsApp අංකය මෙතැනට දමන්න
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
 
     // Category filter tabs
     const tabs = document.querySelectorAll(".tab-btn");
