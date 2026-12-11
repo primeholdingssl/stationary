@@ -1,6 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+  <!--adding telegram bot to vebsite-->
+  <!DOCTYPE html>
+<html>
+<head>
+    <title>Telegram Form</title>
+</head>
+<body>
+    <h2>පණිවිඩයක් යවන්න</h2>
+    <input type="text" id="name" placeholder="ඔබේ නම"><br><br>
+    <textarea id="message" placeholder="පණිවිඩය"></textarea><br><br>
+    <button onclick="sendToTelegram()">යවන්න (Send)</button>
+
+    <script>
+        function sendToTelegram() {
+            const botToken = "8997573237:AAGA554MWQfNk8PoXCFSD3Ts9c9AjIMQJU";
+            const chatId = "8764042178";
+            
+            const name = document.getElementById("name").value;
+            const message = document.getElementById("message").value;
+            
+            const text = `නව පණිවිඩයක්!\nනම: ${name}\nපණිවිඩය: ${message}`;
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
+
+            fetch(url)
+                .then(response => {
+                    if (response.ok) {
+                        alert("පණිවිඩය සාර්ථකව යවන ලදී!");
+                    } else {
+                        alert("දෝෂයක් සිදු විය.");
+                    }
+                });
+        }
+    </script>
+</body>
+</html>
+  <!--end of the code for telegram bot-->
+
+
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quality Stationaries</title>
